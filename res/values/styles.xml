@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- v22 launch: the window is black from the first frame (no white flash); MainActivity shows the Strike Zone logo on top until the WebView is ready -->
+  <style name="SZLaunch" parent="@android:style/Theme.NoTitleBar.Fullscreen">
+    <item name="android:windowBackground">@android:color/black</item>
+  </style>
+</resources>

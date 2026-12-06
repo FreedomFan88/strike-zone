@@ -1,0 +1,13 @@
+Pin crash sound (assets/pins_snd.js): excerpts (trimmed, mono, loudness-normalized) of "B_2 Bowling ball striking pins.wav"
+by Yarmonics (recorded by Stuart Bowditch), https://freesound.org/people/Yarmonics/sounds/441856/
+License: CC0 1.0 Universal (public domain) https://creativecommons.org/publicdomain/zero/1.0/
+
+Voice clips: none are included in this repository (assets/voice.js and assets/psvoice.js are empty stubs). Add your own recordings.
+
+Title lettering "Strike Zone": Bungee (Copyright 2023 The Bungee Project Authors, https://github.com/djrrb/Bungee),
+licensed under the SIL Open Font License 1.1 (https://openfontlicense.org). Subset to the glyphs S T R I K E Z O N and space, embedded as WOFF in index.html.
+
+Home-screen button labels use a subset of "Audiowide" by Astigmatic (Brian J. Bonislawsky), SIL Open Font License 1.1 (see FONT_LICENSE_Audiowide_OFL.txt);
+the subset is renamed "SZ Home Display" as the OFL requires for modified versions.
+
+three.js (assets/three.min.js): MIT, https://threejs.org

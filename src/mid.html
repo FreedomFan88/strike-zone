@@ -1,0 +1,50 @@
+
+// rolls: array of pin counts. Returns {frames:[{rolls:[...],marks:[...],total:number|null}], done:bool, frame:int (0-based current), rollInFrame:int, standing:int}
+function scoreGame(rolls){
+  var frames=[],i=0,cum=0,f;
+  for(f=0;f<10;f++){
+    var fr={rolls:[],marks:[],total:null};
+    if(i>=rolls.length){frames.push(fr);continue;}
+    if(f<9){
+      if(rolls[i]===10){fr.rolls=[10];fr.marks=['','X'];
+        if(i+2<rolls.length){cum+=10+rolls[i+1]+rolls[i+2];fr.total=cum;} i+=1;}
+      else{fr.rolls=[rolls[i]];fr.marks=[mk(rolls[i])];
+        if(i+1<rolls.length){fr.rolls.push(rolls[i+1]);
+          if(rolls[i]+rolls[i+1]===10){fr.marks.push('/');if(i+2<rolls.length){cum+=10+rolls[i+2];fr.total=cum;}}
+          else{fr.marks.push(mk(rolls[i+1]));cum+=rolls[i]+rolls[i+1];fr.total=cum;}
+        } i+=2;}
+    }else{ // 10th
+      var r=rolls.slice(i,i+3);fr.rolls=r;
+      var a=r[0],b=r[1],c=r[2];
+      if(a!==undefined)fr.marks.push(a===10?'X':mk(a));
+      if(b!==undefined)fr.marks.push(a===10?(b===10?'X':mk(b)):(a+b===10?'/':mk(b)));
+      if(c!==undefined){ if(a===10&&b!==10) fr.marks.push(b+c===10?'/':mk(c)); else fr.marks.push(c===10?'X':mk(c)); }
+      var need=(a===10||(a+b===10))?3:2;
+      if(r.length>=need){cum+=r.slice(0,need).reduce(function(x,y){return x+y},0);fr.total=cum;}
+      i+=r.length;
+    }
+    frames.push(fr);
+  }
+  return frames;
+}
+function mk(n){return n===0?'-':String(n);}
+// state of play given rolls: current frame, roll index in frame, pins standing, done
+function playState(rolls){
+  var i=0,f=0;
+  for(f=0;f<9;f++){
+    if(i>=rolls.length)return {frame:f,roll:0,standing:10,done:false};
+    if(rolls[i]===10){i++;continue;}
+    if(i+1>=rolls.length)return {frame:f,roll:1,standing:10-rolls[i],done:false};
+    i+=2;
+  }
+  var r=rolls.slice(i);
+  if(r.length===0)return {frame:9,roll:0,standing:10,done:false};
+  if(r.length===1)return {frame:9,roll:1,standing:r[0]===10?10:10-r[0],done:false};
+  if(r.length===2){
+    if(r[0]===10){return {frame:9,roll:2,standing:r[1]===10?10:10-r[1],done:false};}
+    if(r[0]+r[1]===10)return {frame:9,roll:2,standing:10,done:false};
+    return {frame:9,roll:2,standing:0,done:true};
+  }
+  return {frame:9,roll:3,standing:0,done:true};
+}
+function totalScore(rolls){var fr=scoreGame(rolls),t=0;fr.forEach(function(x){if(x.total!==null)t=x.total});return t;}

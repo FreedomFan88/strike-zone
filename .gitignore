@@ -1,0 +1,21 @@
+build/
+*.apk
+*.aab
+*.idsig
+*.zip
+local.properties
+.idea/
+*.iml
+# secrets: never commit
+keys/
+*.keystore
+*.jks
+*.p12
+*.pem
+keystore.properties
+.env
+.env.*
+client_secret*.json
+google-services.json
+# personal recordings / photos
+assets/voice.js.local
